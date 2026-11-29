@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "61110657be9ffbb0ea479decc9175287ddbd429a",
+  "monorepo_sha": "8a31c0249be2a11be7120821a739ca8099db089b",
   "monorepo_tag": null,
-  "monorepo_ref": "6111065",
-  "timestamp": "2026-11-29T08:19:07.760942+00:00",
-  "files_count": 17,
-  "total_size_bytes": 170643,
+  "monorepo_ref": "HEAD",
+  "timestamp": "2026-11-29T09:09:37.320632+00:00",
+  "files_count": 18,
+  "total_size_bytes": 176184,
   "files": [
     {
       "path": ".gitignore",
@@ -35,8 +35,8 @@
     },
     {
       "path": "client-onboarding.md",
-      "size": 22922,
-      "sha256": "dd03806abfdcebcffcd1eb097a8555d5adfa7cc2f5312a215b460f3367210883"
+      "size": 23237,
+      "sha256": "5135cd24d48924472d13bfe1c758dcf9a6c0c1eee36b3bf70a32d0c5c7311984"
     },
     {
       "path": "google-calendar.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "index.md",
-      "size": 2978,
-      "sha256": "06619609fbbdc457381468a0f679328fda4bcd6f8dca78508db65cd2be6cc1bf"
+      "size": 3084,
+      "sha256": "b04d461c30d12f52855c3988c3dc7b6e586701a50ae911130a2958e62809cb90"
     },
     {
       "path": "instances.md",
@@ -74,14 +74,19 @@
       "sha256": "fb7af3b84527fa86dc43acd5c0480f3b1fcdd49e462deadef44e146d91634b6a"
     },
     {
+      "path": "service-conversations.md",
+      "size": 4284,
+      "sha256": "2803e9259c2ed800dab1f40f4fd7fff56b386e90fd91fdab3865784ebdde86a4"
+    },
+    {
       "path": "sites.md",
-      "size": 17068,
-      "sha256": "81d350a7a2e5a9d2d56e9046727b78623918daf57d688459082c48b70e572c53"
+      "size": 17763,
+      "sha256": "6ba74cd4ce6207555c08eeb1a98cfa9243ded6c379c4180fe48d01ec4aa4a500"
     },
     {
       "path": ".vitepress/config.mts",
-      "size": 3385,
-      "sha256": "766f19a3782737fb3f1270774d9cd172c9ab1f6be8ae973f678723d0d9833a45"
+      "size": 3526,
+      "sha256": "5fb4b698618fc77bfc8fab28812437c6f77a41fc9cb4480a3d80441b58419d7b"
     },
     {
       "path": ".vitepress/theme/EnhancedMermaid.vue",

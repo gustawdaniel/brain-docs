@@ -364,6 +364,7 @@ albo pojedynczo:
 | Aktywność okien | `bash /tmp/brain-agents.sh window-tracker --server <host>` | systemd (Linux) / launchd (macOS). Na macOS nazwy aplikacji zbiera zawsze (bez zgód); tytuły okien wymagają Command Line Tools (`xcode-select --install`, instalator kompiluje pomocnika) i zgody **Dostępność** dla pliku Pythona, którego ścieżkę wypisuje instalator. `yabai` nie jest potrzebny |
 | Klawiatura | `bash /tmp/brain-agents.sh keylogger --server <host>` | Linux: grupa `input` (`sudo usermod -aG input $USER` + przelogowanie). macOS: zgoda **Input Monitoring** dla `~/.local/bin/rust-keylogger` (instalator podaje dokładną ścieżkę) |
 | Historia WWW | `bash /tmp/brain-agents.sh browser --server <host> --password "$(ssh root@<host> cat /etc/brain/secrets/events.ingest_password)"` | hasło konta `brain_ingest`; czyta Zen i Chrome/Chromium |
+| Historia shella | `bash /tmp/brain-agents.sh atuin --server <host>` | Wysyła polecenia z bazy Atuin (`~/.local/share/atuin/history.db`) przez OTLP do serwera (ClickHouse). Działa jako demon w tle (systemd/launchd). |
 | Archiwum AI | endpoint `http://<host>/api/v1/ingest` | dla watchera agentów i rozszerzenia przeglądarki |
 
 Co instalator robi: kopiuje pliki do `~/.local/bin`, generuje jednostki systemowe
@@ -375,12 +376,13 @@ Zatrzymanie zbierania danych (w każdej chwili):
 
 ```bash
 # Linux
-systemctl --user disable --now window-tracker brain-keylogger brain-keystroke-forwarder brain-browser-sync.timer
+systemctl --user disable --now window-tracker brain-keylogger brain-keystroke-forwarder brain-browser-sync.timer brain-atuin-forwarder
 # macOS
 launchctl unload ~/Library/LaunchAgents/com.brain.window-tracker.plist
 launchctl unload ~/Library/LaunchAgents/com.brain.browser-sync.plist
 launchctl unload ~/Library/LaunchAgents/com.brain.keylogger.plist
 launchctl unload ~/Library/LaunchAgents/com.brain.keystroke-forwarder.plist
+launchctl unload ~/Library/LaunchAgents/com.brain.atuin-forwarder.plist
 ```
 
 Na macOS keylogger wymaga jeszcze jednej rzeczy: zgody **Input Monitoring**

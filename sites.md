@@ -142,6 +142,23 @@ curl -s -X POST http://<host>/api/v1/clickup/lists/refresh -H "X-Brain-Token: <t
 curl -s http://<host>/api/v1/clickup/lists -H "X-Brain-Token: <token>" | jq .missing_ids
 ```
 
+### Aktualizacja aplikacji na instancji
+
+Gdy w rejestrze pojawią się nowe wersje obrazów, aktualizację całego stosu (`caddy`, `homepage`, `setup`, `gtd-engine`, `llm-archive`, trackery) wykonuje się poleceniem:
+
+```bash
+# Na hoście instalacji:
+incus exec apps -- su - daniel -c '
+  for a in ~/*/; do
+    [ -f "$a/compose.yaml" -o -f "$a/docker-compose.yml" ] && (cd "$a" && docker compose pull -q && docker compose up -d)
+  done
+  cd ~/caddy && docker compose up -d --force-recreate
+  docker image prune -f
+'
+```
+
+`caddy` wymaga `--force-recreate`, aby przeładować zmiany w montowanym pliku `Caddyfile`. Na końcu `docker image prune -f` zwalnia miejsce po starych warstwach obrazów.
+
 ## Sekrety: tylko na hoście
 
 Sekrety nigdy nie trafiają do repo ani na laptop operatora. Każdy host trzyma swoje w `~/.config/brain/secrets/` właściciela hosta albo `/etc/brain/secrets/` (jeden plik na klucz, `0600`). Obsługuje je to samo `brain secrets` na hoście i na stacji roboczej (tam przez SSH na hoście), bez `sudo` — do katalogu ma prawo właściciel hosta, inni dostają `sudo` automatycznie ([`cmd/brain/secrets.go`](https://github.com/gustawdaniel/brain/blob/main/cmd/brain/secrets.go)):

@@ -65,6 +65,12 @@ export default withMermaid(
 					{ text: '📅 Google Calendar — własny klucz', link: '/google-calendar' },
 					{ text: '🧰 Samodzielne utrzymanie i PR', link: '/self-service' }
 				]
+			},
+			{
+				text: '🔧 Serwis',
+				items: [
+					{ text: '🔧 Rozmowy serwisowe: oczyszczanie', link: '/service-conversations' }
+				]
 			}
 		],
 		socialLinks: [

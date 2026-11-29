@@ -57,6 +57,7 @@ features:
 | **Architektura** | [Instancje Incus](/instances) | osoba wdrażająca i utrzymująca host |
 | **Konfiguracja** | [Klient i CLI `brain`](/sites) | operator instalacji |
 | **Wdrożenie** | [Instrukcja dla klienta](/client-onboarding) | nowa osoba na własnym serwerze |
+| **Serwis** | [Rozmowy serwisowe: oczyszczanie](/service-conversations) | operator po sesji serwisowej |
 
 ::: tip Granica dokumentacji
 Ta strona zawiera **wyłącznie dokumentację systemu Brain OS** — wspólną dla wszystkich instalacji. Konfiguracje konkretnych wdrożeń, adresy serwerów i notatki operacyjne operatora nie są publikowane.
