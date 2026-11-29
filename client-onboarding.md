@@ -362,10 +362,61 @@ albo pojedynczo:
 | Komponent | Komenda | Uwagi |
 |---|---|---|
 | Aktywność okien | `bash /tmp/brain-agents.sh window-tracker --server <host>` | systemd (Linux) / launchd (macOS). Na macOS nazwy aplikacji zbiera zawsze (bez zgód); tytuły okien wymagają Command Line Tools (`xcode-select --install`, instalator kompiluje pomocnika) i zgody **Dostępność** dla pliku Pythona, którego ścieżkę wypisuje instalator. `yabai` nie jest potrzebny |
-| Klawiatura | `bash /tmp/brain-agents.sh keylogger --server <host>` | Linux: grupa `input` (`sudo usermod -aG input $USER` + przelogowanie). macOS: zgoda **Input Monitoring** dla `~/.local/bin/rust-keylogger` (instalator podaje dokładną ścieżkę) |
-| Historia WWW | `bash /tmp/brain-agents.sh browser --server <host> --password "$(ssh root@<host> cat /etc/brain/secrets/events.ingest_password)"` | hasło konta `brain_ingest`; czyta Safari (macOS: wymaga zgody Full Disk Access dla Pythona), Brave, Chrome/Chromium, Firefox oraz Zen |
+| Aktywność okien | `bash /tmp/brain-agents.sh window-tracker --server <host>` (Linux) / `brew install window-tracker` (macOS) | systemd (Linux) / brew services (macOS). Na macOS nazwy aplikacji zbiera zawsze; tytuły okien wymagają zgody **Dostępność** dla pomocnika. |
+| Klawiatura (macOS - Homebrew) | `brew tap gustawdaniel/hyperself && brew trust gustawdaniel/hyperself && brew install keylogger` | **Rekomendowane na macOS:** czyste zarządzanie `brew services start keylogger` i brak problemów z resetowaniem uprawnień przy aktualizacjach. |
+| Klawiatura (Linux - systemd) | `bash /tmp/brain-agents.sh keylogger --server <host>` | Linux: grupa `input` (`sudo usermod -aG input $USER` + przelogowanie), serwis `systemd --user`. |
+| Historia WWW | `bash /tmp/brain-agents.sh browser --server <host>` (Linux) / `brew install browser-sync` (macOS) | hasło konta `brain_ingest`; czyta Safari, Brave, Chrome/Chromium, Firefox oraz Zen |
 | Historia shella | `bash /tmp/brain-agents.sh atuin --server <host>` | Wysyła polecenia z bazy Atuin (`~/.local/share/atuin/history.db`) przez OTLP do serwera (ClickHouse). Działa jako demon w tle (systemd/launchd). |
 | Archiwum AI | endpoint `http://<host>/api/v1/ingest` | dla watchera agentów i rozszerzenia przeglądarki |
+
+### 🍺 Rekomendowana instalacja na macOS przez Homebrew (`hyperself.dev`)
+
+Na macOS rekomendowaną drogą instalacji i zarządzania kolektorami jest oficjalny tap Homebrew: **`gustawdaniel/hyperself`**. Wszystkie komponenty działają pod ujednoliconymi identyfikatorami bundle `dev.hyperself.*` i podpisem kodowym:
+
+```bash
+# 1. Dodaj i zaufaj oficjalnemu tapowi
+brew tap gustawdaniel/hyperself
+brew trust gustawdaniel/hyperself
+
+# 2. Zainstaluj pełny pakiet telemetryczny oraz CLI
+brew install keylogger keystroke-forwarder window-tracker browser-sync atuin-forwarder hyperself
+
+# 3. Uruchom usługi w tle (zarządzane przez launchd za pośrednictwem brew services)
+brew services start keylogger
+brew services start keystroke-forwarder
+brew services start window-tracker
+brew services start browser-sync
+brew services start atuin-forwarder
+```
+
+Dostępne pakiety w tapie:
+- **`keylogger`**: Daemon rejestracji klawiszy w lokalnej bazie SQLite (`dev.hyperself.keylogger`).
+- **`keystroke-forwarder`**: Asynchroniczny forwarder przesyłający zdarzenia i metryki CPM do serwera OTLP (`dev.hyperself.keystroke-forwarder`).
+- **`window-tracker`**: Śledzenie aktywnego okna, skupienia i czasu pracy z natywnym pomocnikiem macOS (`dev.hyperself.window-tracker`).
+- **`browser-sync`**: Inkrementalna synchronizacja historii odwiedzin stron (Chrome, Brave, Zen, Safari) do bazy ClickHouse (`dev.hyperself.browser-sync`).
+- **`atuin-forwarder`**: Forwarder historii powłoki z lokalnej bazy Atuin do ClickHouse (`dev.hyperself.atuin-forwarder`).
+- **`hyperself`**: Oficjalne narzędzie CLI (`hyperself` ze wstecznym aliasem `brain`).
+- **`hyperself-companion`** (Cask): Aplikacja desktopowa do rejestracji głosu i notatek (`brew install --cask hyperself-companion`).
+
+#### Uprawnienia systemowe macOS (TCC):
+Dwa komponenty wymagają jednorazowego zatwierdzenia w **Ustawienia systemowe ➜ Prywatność i ochrona**:
+1. **Monitorowanie wprowadzania (Input Monitoring):** dodaj `/opt/homebrew/opt/keylogger/bin/rust-keylogger` (Apple Silicon) lub `/usr/local/opt/keylogger/bin/rust-keylogger` (Intel).
+2. **Dostępność (Accessibility):** dodaj `/opt/homebrew/opt/window-tracker/bin/mac_window_helper`.
+
+Dzięki podpisaniu certyfikatem `Hyperself Code Signing` (wymaganie `identifier "dev.hyperself.*"`) aktualizacje przez `brew upgrade` **nie unieważniają** uprawnień systemowych.
+
+#### Porównanie: macOS vs Linux
+- **Linux:** Instalacja przez `systemd --user` (`bash /tmp/brain-agents.sh all`) jest stabilna i nie wymaga Homebrew. Uprawnienia klawiatury opierają się na standardowej grupie systemowej `input` (`sudo usermod -aG input $USER`), a jednostki `systemd --user` działają bezpośrednio bez narzutu i bez TCC.
+- **macOS:** Z powodu rygorystycznych zabezpieczeń TCC Apple'a, Homebrew Tap `gustawdaniel/hyperself` jest jedynym zalecanym rozwiązaniem.
+
+Zatrzymanie i podgląd usług:
+```bash
+# Sprawdzenie stanu
+brew services list
+
+# Zatrzymanie zbierania danych
+brew services stop keylogger keystroke-forwarder window-tracker browser-sync atuin-forwarder
+```
 
 Co instalator robi: kopiuje pliki do `~/.local/bin`, generuje jednostki systemowe
 (`~/.config/systemd/user/brain-*.service|timer`) albo agentów launchd
