@@ -1,0 +1,97 @@
+{
+  "target": "docs",
+  "repo": "gustawdaniel/brain-docs",
+  "monorepo_sha": "61110657be9ffbb0ea479decc9175287ddbd429a",
+  "monorepo_tag": null,
+  "monorepo_ref": "6111065",
+  "timestamp": "2026-11-29T08:19:07.760942+00:00",
+  "files_count": 17,
+  "total_size_bytes": 170643,
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 49,
+      "sha256": "f09cd75374eb5bc157c641a15f08fe7591304a8abf2d9a1f079fcd910d1d8b82"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size": 1794,
+      "sha256": "e5bb671e2c220f3409dd82c30f49255eba3d1596142011e1adc5d23ec083d350"
+    },
+    {
+      "path": "LICENSE",
+      "size": 3077,
+      "sha256": "77e22acd975dbe5dc5c3b48d6bd84d0262971c139463e1f848203e67d8e86b1f"
+    },
+    {
+      "path": "README.md",
+      "size": 1476,
+      "sha256": "6a1cff7b1d215318665349ecb0d19b5dbf0f6b8f7522b19a852296758b660294"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 861,
+      "sha256": "1f5d5b6fc6e469ef70ad958767e44284b8520ac8ad4e34c151b34e1557d756e1"
+    },
+    {
+      "path": "client-onboarding.md",
+      "size": 22922,
+      "sha256": "dd03806abfdcebcffcd1eb097a8555d5adfa7cc2f5312a215b460f3367210883"
+    },
+    {
+      "path": "google-calendar.md",
+      "size": 3862,
+      "sha256": "449f88137e3ad13a7159ef3017297db4bf07a528199f0621b50ac9d2a8439714"
+    },
+    {
+      "path": "index.md",
+      "size": 2978,
+      "sha256": "06619609fbbdc457381468a0f679328fda4bcd6f8dca78508db65cd2be6cc1bf"
+    },
+    {
+      "path": "instances.md",
+      "size": 9593,
+      "sha256": "7b26b9583e4eb58c22f825d7a8ec77ba39ec814985301a14cac4fde6bf973037"
+    },
+    {
+      "path": "overview.md",
+      "size": 10709,
+      "sha256": "b2a597211264f7898a2426050cbaf100d884827ec2fc52eeaced51cdb6f6f34b"
+    },
+    {
+      "path": "package.json",
+      "size": 698,
+      "sha256": "0242cad005bd5f083175db89b6400cda5bf07bfd8bd2fe158e7c0af51d5a1dc8"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "size": 84311,
+      "sha256": "1c7efea185a0bfda3d124e371629a328583ffa689c90e02614a07fa11b020ca4"
+    },
+    {
+      "path": "self-service.md",
+      "size": 3350,
+      "sha256": "fb7af3b84527fa86dc43acd5c0480f3b1fcdd49e462deadef44e146d91634b6a"
+    },
+    {
+      "path": "sites.md",
+      "size": 17068,
+      "sha256": "81d350a7a2e5a9d2d56e9046727b78623918daf57d688459082c48b70e572c53"
+    },
+    {
+      "path": ".vitepress/config.mts",
+      "size": 3385,
+      "sha256": "766f19a3782737fb3f1270774d9cd172c9ab1f6be8ae973f678723d0d9833a45"
+    },
+    {
+      "path": ".vitepress/theme/EnhancedMermaid.vue",
+      "size": 4241,
+      "sha256": "a96f89d6d18a129a2f6ae7ca05ffcab79aab729442b724a01c424705cfd4ade8"
+    },
+    {
+      "path": ".vitepress/theme/index.ts",
+      "size": 269,
+      "sha256": "5effbbda1d6deca0c28a47668266c01c70e6bc103d8590016ff189532c374b44"
+    }
+  ]
+}
