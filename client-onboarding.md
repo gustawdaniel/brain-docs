@@ -363,7 +363,7 @@ albo pojedynczo:
 |---|---|---|
 | Aktywność okien | `bash /tmp/brain-agents.sh window-tracker --server <host>` | systemd (Linux) / launchd (macOS). Na macOS nazwy aplikacji zbiera zawsze (bez zgód); tytuły okien wymagają Command Line Tools (`xcode-select --install`, instalator kompiluje pomocnika) i zgody **Dostępność** dla pliku Pythona, którego ścieżkę wypisuje instalator. `yabai` nie jest potrzebny |
 | Klawiatura | `bash /tmp/brain-agents.sh keylogger --server <host>` | Linux: grupa `input` (`sudo usermod -aG input $USER` + przelogowanie). macOS: zgoda **Input Monitoring** dla `~/.local/bin/rust-keylogger` (instalator podaje dokładną ścieżkę) |
-| Historia WWW | `bash /tmp/brain-agents.sh browser --server <host> --password "$(ssh root@<host> cat /etc/brain/secrets/events.ingest_password)"` | hasło konta `brain_ingest`; czyta Zen i Chrome/Chromium |
+| Historia WWW | `bash /tmp/brain-agents.sh browser --server <host> --password "$(ssh root@<host> cat /etc/brain/secrets/events.ingest_password)"` | hasło konta `brain_ingest`; czyta Safari (macOS: wymaga zgody Full Disk Access dla Pythona), Brave, Chrome/Chromium, Firefox oraz Zen |
 | Historia shella | `bash /tmp/brain-agents.sh atuin --server <host>` | Wysyła polecenia z bazy Atuin (`~/.local/share/atuin/history.db`) przez OTLP do serwera (ClickHouse). Działa jako demon w tle (systemd/launchd). |
 | Archiwum AI | endpoint `http://<host>/api/v1/ingest` | dla watchera agentów i rozszerzenia przeglądarki |
 
