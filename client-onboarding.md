@@ -326,6 +326,7 @@ Dashboardy aktywności stoją na serwerze, ale **dane zbierają kolektory na Two
 | Aktywność okien | `/tracker/` | czas skupienia, aktywne aplikacje, oś czasu dnia |
 | Klawiatura | `/keylogger/` | statystyki nacisków, najczęstsze klawisze, rytm pisania |
 | Historia sieci | `/network/` | odwiedzone strony WWW, zapytania DNS, wyszukiwania |
+| Sen | `/sleep/` | noce z nagrań telefonu (chrapanie, mowa, głośność — model YAMNet) zestawione z aktywnością komputerów i stanem telefonu; szacowany czas zaśnięcia i pobudki |
 
 Czy kolektory faktycznie coś wysyłają, sprawdzisz bez wchodzenia w dashboardy: karta
 **Telemetria stacji** w `/setup` pokazuje przy każdym kolektorze licznik zdarzeń
@@ -338,6 +339,8 @@ Kolektory wysyłają dane do serwera po Twoim tailnecie — nie potrzebują publ
 |---|---|---|
 | OTLP/HTTP (okna, klawiatura) | `http://<host>:4318/v1/logs` | bez uwierzytelnienia, tylko tailnet |
 | ClickHouse HTTP (historia www) | `http://<host>:8123` | użytkownik `brain_ingest` + hasło z sekretu `events.ingest_password` na hoście |
+
+Dashboard **Sen** potrzebuje dodatkowo aplikacji Sleep Recorder (Android) z odbiornikiem nagrań i analizą na maszynie z dyskiem — opis w `apps/sleep-recorder/README.md` w repozytorium. Wyniki analizy trafiają do tabel `sleep_audio_frames` i `sleep_audio_chunks` w ClickHouse (użytkownik `brain_ingest`).
 
 ### Jeden instalator, zero kompilacji
 

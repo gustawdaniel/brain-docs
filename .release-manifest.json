@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "16b5372ec8c01121607104cc33ee67e6db03e2ba",
+  "monorepo_sha": "738c9c3db9e8f2a872b2a2cdec8d18f315043d53",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-11-29T20:56:38.279183+00:00",
+  "timestamp": "2026-12-01T13:51:56.850142+00:00",
   "files_count": 18,
-  "total_size_bytes": 179744,
+  "total_size_bytes": 180255,
   "files": [
     {
       "path": ".gitignore",
@@ -35,8 +35,8 @@
     },
     {
       "path": "client-onboarding.md",
-      "size": 26797,
-      "sha256": "e5507600e06df8351ea4f903e5ea0fa2f98650a5fa795bcd9b10168fca15bd89"
+      "size": 27298,
+      "sha256": "cd9fa022549bed1d14ff701552c60921299f35b1cc313ca05988cb2e6cad22bd"
     },
     {
       "path": "google-calendar.md",
@@ -80,8 +80,8 @@
     },
     {
       "path": "sites.md",
-      "size": 17763,
-      "sha256": "6ba74cd4ce6207555c08eeb1a98cfa9243ded6c379c4180fe48d01ec4aa4a500"
+      "size": 17773,
+      "sha256": "f2d6115130a7a938deb069d4e55e41161673f53511a6d000ee72f9e776b4fc17"
     },
     {
       "path": ".vitepress/config.mts",
