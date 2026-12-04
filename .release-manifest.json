@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "6dd14c223b60ef37c424bc7e361967389bd97d65",
+  "monorepo_sha": "61407cdebe2494059c7c7b9da0bb232f9575c635",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-12-01T18:35:04.497797+00:00",
-  "files_count": 18,
-  "total_size_bytes": 180617,
+  "timestamp": "2026-12-04T07:27:12.947747+00:00",
+  "files_count": 19,
+  "total_size_bytes": 187510,
   "files": [
     {
       "path": ".gitignore",
@@ -37,6 +37,11 @@
       "path": "client-onboarding.md",
       "size": 27298,
       "sha256": "cd9fa022549bed1d14ff701552c60921299f35b1cc313ca05988cb2e6cad22bd"
+    },
+    {
+      "path": "env.md",
+      "size": 6827,
+      "sha256": "9631d04dd4d13a4326a43895e582bf56a23d9ee828abe715b06f983c586fa9e6"
     },
     {
       "path": "google-calendar.md",
@@ -85,8 +90,8 @@
     },
     {
       "path": ".vitepress/config.mts",
-      "size": 3526,
-      "sha256": "5fb4b698618fc77bfc8fab28812437c6f77a41fc9cb4480a3d80441b58419d7b"
+      "size": 3592,
+      "sha256": "393e394eeefeda5fe004f2a2d39756aed33ee263782d4059e686884ca4ea71f4"
     },
     {
       "path": ".vitepress/theme/EnhancedMermaid.vue",

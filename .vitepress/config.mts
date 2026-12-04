@@ -61,6 +61,7 @@ export default withMermaid(
 				text: '🛠️ Konfiguracja & wdrożenie',
 				items: [
 					{ text: '🗂️ Konfiguracja klienta (sites/)', link: '/sites' },
+					{ text: '🔤 Zmienne BRAIN_* (referencja)', link: '/env' },
 					{ text: '🚀 Instrukcja wdrożeniowa dla klienta', link: '/client-onboarding' },
 					{ text: '📅 Google Calendar — własny klucz', link: '/google-calendar' },
 					{ text: '🧰 Samodzielne utrzymanie i PR', link: '/self-service' }
