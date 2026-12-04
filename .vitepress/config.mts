@@ -54,7 +54,8 @@ export default withMermaid(
 				items: [
 					{ text: 'Wprowadzenie & cel', link: '/' },
 					{ text: 'Jak działa Brain OS', link: '/overview' },
-					{ text: '🧱 Architektura instancji', link: '/instances' }
+					{ text: '🧱 Architektura instancji', link: '/instances' },
+					{ text: '🔭 Pulse: metryki i logi floty', link: '/pulse' }
 				]
 			},
 			{

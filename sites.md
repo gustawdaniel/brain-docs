@@ -35,6 +35,7 @@ Przykład: `sites/<klient>/site.yaml` (każda instalacja ma własny plik).
 | `ssh.user` | konto administratora w instancjach |
 | `ssh.keys` | klucze publiczne z dostępem administratora (do instancji i przez `jump`) |
 | `instances.<nazwa>` | włączone instancje: `ip`, `cpu`, `memory`, `volumes` (nazwa → rozmiar) |
+| `instances.<nazwa>.unmanaged` | `true` = instancja istnieje na hoście, ale nie ma szablonu w `infra/instances/` (przeniesiona ręcznie). `brain render` jej nie generuje; jej `ip` służy tylko trasom w Caddym i wpisom `ssh_config` |
 
 ### Moduły: co jest włączone
 

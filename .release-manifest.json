@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "61407cdebe2494059c7c7b9da0bb232f9575c635",
+  "monorepo_sha": "bc6899ab42292ce3a4d3df071de10aadd2956a26",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-12-04T07:27:12.947747+00:00",
-  "files_count": 19,
-  "total_size_bytes": 187510,
+  "timestamp": "2026-12-04T17:28:33.123798+00:00",
+  "files_count": 20,
+  "total_size_bytes": 192045,
   "files": [
     {
       "path": ".gitignore",
@@ -55,8 +55,8 @@
     },
     {
       "path": "instances.md",
-      "size": 9593,
-      "sha256": "7b26b9583e4eb58c22f825d7a8ec77ba39ec814985301a14cac4fde6bf973037"
+      "size": 10023,
+      "sha256": "886426dcc8171a2b60d972a370aa5e75b044a6afbad63aef23bb7e8bbe6791ac"
     },
     {
       "path": "overview.md",
@@ -74,6 +74,11 @@
       "sha256": "1c7efea185a0bfda3d124e371629a328583ffa689c90e02614a07fa11b020ca4"
     },
     {
+      "path": "pulse.md",
+      "size": 3802,
+      "sha256": "185041e71806641888b2d7c4a2fcfc9dfc35994d5093be95215cea18eedf8022"
+    },
+    {
       "path": "self-service.md",
       "size": 3350,
       "sha256": "fb7af3b84527fa86dc43acd5c0480f3b1fcdd49e462deadef44e146d91634b6a"
@@ -85,13 +90,13 @@
     },
     {
       "path": "sites.md",
-      "size": 18135,
-      "sha256": "eca9659ab5ab4bee23beba30d6389b7c8c84be17ab8efd2babaa973aaca91158"
+      "size": 18371,
+      "sha256": "62600fe72503e1e83126a7c6231078e8857bdba3e1882fce16772797c36c076e"
     },
     {
       "path": ".vitepress/config.mts",
-      "size": 3592,
-      "sha256": "393e394eeefeda5fe004f2a2d39756aed33ee263782d4059e686884ca4ea71f4"
+      "size": 3659,
+      "sha256": "b4ead0afc1962535d7646bfd6ddc5b00e70af6a1e34ad852390e70e931912ca8"
     },
     {
       "path": ".vitepress/theme/EnhancedMermaid.vue",

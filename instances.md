@@ -33,7 +33,7 @@ Aplikacje i agenci mają domyślnie adres `http://brain`, więc po stronie urzą
 | **`ingest`** | odbiór danych z urządzeń | kolektor OTel, endpointy przyjmujące dane (lokalizacja, głos, telemetria), API do zapisu | bufory kolektora | 0,5 GB | agenci na laptopach, telefony, rozszerzenie przeglądarki |
 | **`db`** | relacyjne dane | PostgreSQL + pgvector (pamięć wiedzy) | baza | 1,5 GB | `apps` (odczyt/zapis), `ingest` (tylko INSERT) |
 | **`events`** | strumień zdarzeń | ClickHouse (okna, klawiatura, historia www, DNS) | tabele zdarzeń | 2 GB | `ingest` (zapis), `apps` (odczyt) |
-| **`pulse`** *(opcja)* | zdrowie systemu | VictoriaMetrics, VictoriaLogs, Grafana | metryki, logi | 0,8 GB | kolektory z hosta i urządzeń |
+| **`pulse`** *(opcja)* | zdrowie systemu | VictoriaMetrics, VictoriaLogs, Grafana (retencja 10 lat), bramka zapisu | metryki, logi, baza Grafany | 1–1,5 GB | vector na urządzeniach (tylko zapis, przez host `:8428`), przeglądarka przez `apps` (`/grafana`, `/logs`) — [opis](/pulse) |
 | **`llm`** *(opcja)* | embeddingi | Ollama z modelem embeddingowym | modele (bez backupu) | 1,5 GB | llm-archive w `apps` |
 | **`beeper`** *(opcja)* | kontakty | Beeper headless, MongoDB | Mongo, sesja | 1,5 GB | `apps` (`/contacts`) |
 | **`fitdrift`** *(opcja)* | żywienie i waga | fitdrift | SQLite | 0,2 GB | `edge` |
@@ -51,6 +51,7 @@ graph LR
     CF["☁️ Cloudflare<br/>tylko wybrane domeny"] -->|80/443<br/>tylko IP Cloudflare| EDGE
     TN["🔒 Tailnet<br/>przeglądarka, telefon"] -->|"brain:80/443"| APPS
     AG["💻 Agenci<br/>laptop, telefon, rozszerzenie"] -->|"brain:4317/4318, 8776, 8081"| INGEST
+    AG -->|"brain:8428 (vector)"| PULSE
     subgraph HOST["Host (system + Incus + Tailscale)"]
         EDGE["edge<br/>Caddy publiczny"]
         APPS["apps<br/>Caddy prywatny + aplikacje"]
@@ -64,6 +65,7 @@ graph LR
     APPS --> DB
     APPS --> EVENTS
     APPS --> LLM
+    APPS -->|"/grafana, /logs"| PULSE
     INGEST -->|INSERT| DB
     INGEST -->|INSERT| EVENTS
 ```
@@ -78,8 +80,9 @@ graph LR
 | tailnet `:22000` tcp+udp | `apps` | protokół Syncthing (dane) |
 | tailnet `:8776` | `ingest` | endpoint przyjmujący dane z telefonów |
 | tailnet `:8081` | `ingest` | API zapisu pamięci AI |
+| tailnet `:8428` | `pulse` | bramka zapisu metryk i logów z urządzeń (vector); przepuszcza tylko `/api/v1/write` i `/insert/*` |
 | tailnet `:22` | sshd hosta | wyłącznie do ProxyJump |
-| — | `db`, `events`, `pulse`, `llm`, `beeper`, `fitdrift` | tylko most Incusa |
+| — | `db`, `events`, `llm`, `beeper`, `fitdrift` | tylko most Incusa |
 
 ### Adresy w moście Incusa
 
@@ -93,7 +96,7 @@ Podsieć `10.50.0.0/24`, stałe IPv4, bez DHCP dla instancji trwałych (DHCP tyl
 | `ingest` | `10.50.0.30` |
 | `db` | `10.50.0.40` |
 | `events` | `10.50.0.50` |
-| `pulse` | `10.50.0.60` |
+| `pulse` | `10.50.0.80` |
 | `llm` | `10.50.0.70` |
 | `beeper` | `10.50.0.101` |
 | `fitdrift` | `10.50.0.102` |
@@ -160,7 +163,7 @@ Zgodnie z zasadą „dane i konfiguracja, reszta ze skryptów i kodu”:
 |---|---|---|
 | `db` | `pg_dump -Fc` + role, test odtworzenia | binaria, obrazy |
 | `events` | tabele (`SHOW CREATE` + `FORMAT Native`), test liczby wierszy | tabele systemowe ClickHouse |
-| `pulse` | wolumeny VictoriaMetrics, VictoriaLogs, baza Grafany | obraz |
+| `pulse` | wolumen `pulse-data` (VictoriaMetrics, VictoriaLogs, baza Grafany) przy zatrzymanym compose | obraz, wtyczki Grafany (pobierane przy starcie) |
 | `apps` | `doc` (i tak w Syncthingu), `.env` | obrazy, venv |
 | `beeper` | zrzut Mongo, sesja Beepera | obraz |
 
