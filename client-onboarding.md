@@ -345,12 +345,12 @@ Dashboard **Sen** potrzebuje dodatkowo aplikacji Sleep Recorder (Android) z odbi
 ### Jeden instalator, zero kompilacji
 
 Kolektory instalujesz z **gotowego bundle'a**, który serwuje Twoja instalacja pod
-`/agents/` — skrypty w Pythonie plus prebuilt binarki keyloggera: linux amd64/arm64
+`/collectors/` — skrypty w Pythonie plus prebuilt binarki keyloggera: linux amd64/arm64
 (evdev) i macOS Apple Silicon/Intel (CGEventTap).
 Nie potrzebujesz repozytorium, cargo ani Dockera; wystarczy `curl` w tailnecie.
 
 ```bash
-curl -fsSL http://<host>/agents/install.sh -o /tmp/brain-agents.sh
+curl -fsSL http://<host>/collectors/install.sh -o /tmp/brain-agents.sh
 bash /tmp/brain-agents.sh --help          # lista komponentów i opcji
 ```
 
