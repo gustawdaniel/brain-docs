@@ -55,7 +55,8 @@ export default withMermaid(
 					{ text: 'Wprowadzenie & cel', link: '/' },
 					{ text: 'Jak działa Brain OS', link: '/overview' },
 					{ text: '🧱 Architektura instancji', link: '/instances' },
-					{ text: '🔭 Pulse: metryki i logi floty', link: '/pulse' }
+					{ text: '🔭 Pulse: metryki i logi floty', link: '/pulse' },
+					{ text: '🩺 Health-checki i manifest wydania', link: '/health-and-release' }
 				]
 			},
 			{
