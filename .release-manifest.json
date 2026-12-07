@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "518a43764495a098aeeb669d80a9da1d3b9c3746",
+  "monorepo_sha": "ed5f796d7fc9856a70edcaecd4ac309a94d99996",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-12-06T09:09:58.271659+00:00",
+  "timestamp": "2026-12-07T00:37:35.524164+00:00",
   "files_count": 21,
-  "total_size_bytes": 201823,
+  "total_size_bytes": 201870,
   "files": [
     {
       "path": ".gitignore",
@@ -40,8 +40,8 @@
     },
     {
       "path": "env.md",
-      "size": 6827,
-      "sha256": "9631d04dd4d13a4326a43895e582bf56a23d9ee828abe715b06f983c586fa9e6"
+      "size": 6874,
+      "sha256": "f49075fbcd8c00bcab7f85c207ece8e089c57dfcfba546eeeee71c345bbf397c"
     },
     {
       "path": "google-calendar.md",

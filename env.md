@@ -16,7 +16,7 @@ Stan na 2026-12-04. Lista powstała z przeszukania kodu (`grep -rhoE 'BRAIN_[A-Z
 |---|---|---|---|
 | `BRAIN_HOST` | `brain` | CLI (`cmd/brain/config.go`), `apps/cli/install.sh`, `infra/workstation/install-mac.sh`, instalatory kolektorów, `publish/workspace/update.sh` | Nazwa hosta instalacji w tailnecie (SSH i HTTP). Kolektory budują z niej adresy OTLP (`:4318`) i ClickHouse (`:8123`); w instalatorach kolektorów jest **wymagana** |
 | `BRAIN_URL` | `http://$BRAIN_HOST` | CLI, instalatory stacji | Bazowy adres bramy HTTP instalacji |
-| `BRAIN_API_TOKEN` | — (brak = bez nagłówka) | CLI, `install-mac.sh` | Token API, wysyłany w `X-Brain-Token`. W tailnecie zwykle niepotrzebny; wymaga go publiczna brama |
+| `BRAIN_API_TOKEN` | — | gtd-engine, brain-edge | gtd-engine: gdy ustawiony, API wymaga nagłówka; domyślnie nieustawiony (dostęp ogranicza tailnet). brain-edge (publiczna brama, proces `api.`): token tras zapisu w nagłówku (nigdy w URL), doklejany też w drodze do silnika (`upstream_token_env`); brak = bramka nie wstaje |
 | `BRAIN_TAILNET` | — | CLI | Nazwa tailnetu (`<tailnet>.ts.net`); dodaje `http://$BRAIN_HOST.<tailnet>.ts.net` do adresów, które CLI próbuje po kolei |
 | `BRAIN_SSH` | `debian@$BRAIN_HOST` | `publish/workspace/update.sh` | Login SSH do hosta przy aktualizacji stacji |
 
@@ -35,8 +35,7 @@ Stan na 2026-12-04. Lista powstała z przeszukania kodu (`grep -rhoE 'BRAIN_[A-Z
 | Zmienna | Domyślnie | Kto czyta | Znaczenie |
 |---|---|---|---|
 | `BRAIN_TZ` | `Europe/Warsaw` | gtd-engine | Strefa czasowa instalacji (dzień w dzienniku, kalendarz, prompty). Provisioning `apps` wpisuje ją do `.env` silnika |
-| `BRAIN_API_TOKEN` | — | gtd-engine, brain-ingest, sms-ingest | gtd-engine: gdy ustawiony, API wymaga nagłówka; domyślnie nieustawiony (dostęp ogranicza tailnet). brain-ingest: **wymagany** (chyba że `INGEST_SCOPE=telemetry` z `TELEMETRY_TOKEN`), proxy dokleja go do żądań do silnika. sms-ingest: jeden z akceptowanych tokenów |
-| `BRAIN_INGEST_PORT` | `8776` | brain-ingest | Port nasłuchu publicznej bramy przyjmującej dane |
+| `BRAIN_API_TOKEN` | — | gtd-engine, brain-edge | gtd-engine: gdy ustawiony, API wymaga nagłówka; domyślnie nieustawiony (dostęp ogranicza tailnet). brain-edge (publiczna brama, proces `api.`): token tras zapisu w nagłówku (nigdy w URL), doklejany też w drodze do silnika (`upstream_token_env`); brak = bramka nie wstaje |
 | `BRAIN_DOMAIN` | — | gtd-engine | Publiczna domena instalacji (alias `PUBLIC_DOMAIN`); żądania z tym `Host` nie dostają prywatnych stron (`/docs`, `/maps`, `/sms`, …) |
 | `BRAIN_HTTPS_URL` | — | gtd-engine (`/sms`) | Adres HTTPS instalacji pokazywany w panelu SMS przy konfiguracji telefonu |
 | `BRAIN_OWNER_NAME` | — | gtd-engine | Imię właściciela w promptach, gdy nie ma go w profilu ani w `OWNER_NAME` |
