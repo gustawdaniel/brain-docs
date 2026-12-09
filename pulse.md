@@ -117,13 +117,33 @@ Skasowanie tych katalogów to utrata historii floty.
 Reguły jadą z repo (`infra/instances/pulse/grafana-alerting-rules.yaml.tmpl`, folder **Pulse**), a kanał
 powiadomień provisionuje `provision.sh` z sekretów — token bota nie może być w gicie:
 
-Świadomie **tylko dyski**. Ping, RAM i „host milczy” są w dashboardach — alert ma dzwonić wtedy, gdy
-trzeba coś zrobić, a nie streszczać monitoring (pierwsza wersja z pięcioma regułami okazała się szumem).
+Alert ma dzwonić wtedy, gdy trzeba coś zrobić, a nie streszczać monitoring. Dlatego nie ma pingów ani
+„host milczy” (pierwsza wersja z pięcioma takimi regułami była szumem) — są zasoby, usługi i **skutki**:
 
-| Reguła | Warunek | Po co |
-| :--- | :--- | :--- |
-| 💾 Dysk zajęty powyżej 95% | `host_filesystem_*` bez tmpfs/overlay/snapshotów APFS (10 min) | jest jeszcze czas na czyszczenie |
-| 🛑 Dysk prawie pełny (98%) | to samo, `for: 5m` | przy 100% Victoria przestaje przyjmować zapisy, Docker/Incus się wywracają |
+| Grupa | Reguła | Warunek | Po co |
+| :--- | :--- | :--- | :--- |
+| zasoby | 💾 Dysk powyżej 95% / 🛑 98% | `node_filesystem_*` (10 / 5 min) | przy 100% Victoria przestaje przyjmować zapisy, Docker/Incus się wywracają |
+| zasoby | CPU 90%, RAM 95% | `node_*` (10 min) | host się dławi |
+| usługi | 🐢 p95 > 1 s, ❗ 5xx > 5% | histogram czasów odpowiedzi Caddy (10 min) | usługa wolna albo padła |
+| usługi | ❗ Błędy w logach usług | `level:error/critical` usług bez Bugsinka (15 min) | błąd w procesie, który nie raportuje sam |
+| brak danych | 🎙️ urządzenie nie wysyła nagrań snu | 0 plików w 60 min | telefon, aplikacja albo odbiór stanął |
+| brak danych | 🧠 analiza snu stoi | brak przebiegu w 30 min | timer analizy nie działa |
+| brak danych | 📍 brak pozycji GPS | nic przez `geo.` w 4 h | telefon, aplikacja albo bramka |
+| brak danych | 📦 bramka buforuje | > 2 żądania w buforze w 15 min | brzeg publiczny nie dosięga instalacji |
+| brak danych | 📓 brak dziennika dnia | nie powstał w 26 h | zadanie wieczorne nie przeszło |
+
+Reguły „brak danych” są **opcjonalne**: instalacja bez danej funkcji alarmowałaby bez przerwy. Włącza się je
+w `env` instancji `pulse` w `sites/<instalacja>/site.yaml`:
+
+```yaml
+  pulse:
+    env:
+      HEARTBEAT_SLEEP_DEVICE: <urządzenie>   # telefon nagrywający 24/7 (nazwa z sleep-ingest)
+      HEARTBEAT_GEO: "1"                     # pozycje GPS przez brain-edge
+      HEARTBEAT_JOURNAL: "1"                 # dziennik dnia
+```
+
+Źródłem reguł „brak danych” i błędów w logach jest VictoriaLogs (zapytania `stats`), reszty — VictoriaMetrics.
 
 Powiadomienie to **jedna linia na alert**, np. `💾 mac / — 96% (wolne 9 GiB)`, plus dwa przyciski:
 **🧹 Jak czyścić** (runbook niżej) i **🎫 ClickUp** (lista zadań; link ustawia się sekretem
@@ -134,7 +154,7 @@ Kanał: **Telegram**. Sekrety (`brain secrets set`, na hoście):
 ```bash
 brain secrets set pulse.telegram_bot_token   # token z @BotFather
 brain secrets set pulse.telegram_chat_id     # id czatu, bot musi być w czacie
-./provision.sh                               # wpisze contact point + politykę i sprawdzi, że 5 reguł weszło
+./provision.sh                               # wpisze contact point + politykę i sprawdzi, że reguły weszły
 ```
 
 Bez tych sekretów provisioning **nie pada**: reguły się ładują, alerty widać w Grafanie jako Firing, tylko
