@@ -122,9 +122,9 @@ Alert ma dzwonić wtedy, gdy trzeba coś zrobić, a nie streszczać monitoring. 
 
 | Grupa | Reguła | Warunek | Po co |
 | :--- | :--- | :--- | :--- |
-| zasoby | 💾 Dysk powyżej 95% / 🛑 98% | `node_filesystem_*` (10 / 5 min) | przy 100% Victoria przestaje przyjmować zapisy, Docker/Incus się wywracają |
-| zasoby | CPU 90%, RAM 95% | `node_*` (10 min) | host się dławi |
-| usługi | 🐢 p95 > 1 s, ❗ 5xx > 5% | histogram czasów odpowiedzi Caddy (10 min) | usługa wolna albo padła |
+| zasoby | 💾 Dysk powyżej 95% / 🛑 98% | `node_filesystem_*` (15 / 5 min, histereza powrotu < 90% / < 94%, `keepFiringFor` 30 / 15 min; bez duplikatów APFS `/nix`, dysków zewnętrznych `/Volumes/*`, bind-mountów Incusa i udziałów sieciowych) | przy 100% Victoria przestaje przyjmować zapisy, Docker/Incus się wywracają |
+| zasoby | 🔥 CPU 90%, 🧠 RAM 95% | `node_*` tylko na serwerach i VPS (`role!="workstation"`, 15 / 10 min, histereza < 80% / < 85%) | host się dławi (bez alarmowania stacji roboczych podczas kompilacji czy AI) |
+| usługi | 🐢 p95 > 3 s, ❗ 5xx > 5% | histogram czasów odpowiedzi Caddy (10 min; p95 pomija z natury wolne `/api/v1/ingest`, `/api/v1/journal`, `/api/v1/rag`) | usługa wolna albo padła |
 | usługi | ❗ Błędy w logach usług | `level:error/critical` usług bez Bugsinka (15 min) | błąd w procesie, który nie raportuje sam |
 | brak danych | 🎙️ urządzenie nie wysyła nagrań snu | 0 plików w 60 min | telefon, aplikacja albo odbiór stanął |
 | brak danych | 🧠 analiza snu stoi | brak przebiegu w 30 min | timer analizy nie działa |
@@ -145,9 +145,16 @@ w `env` instancji `pulse` w `sites/<instalacja>/site.yaml`:
 
 Źródłem reguł „brak danych” i błędów w logach jest VictoriaLogs (zapytania `stats`), reszty — VictoriaMetrics.
 
-Powiadomienie to **jedna linia na alert**, np. `💾 mac / — 96% (wolne 9 GiB)`, plus dwa przyciski:
-**🧹 Jak czyścić** (runbook niżej) i **🎫 ClickUp** (lista zadań; link ustawia się sekretem
-`pulse.alert_clickup_url`, bo to adres instalacji, nie repo).
+Powiadomienie to **krótki, czytelny blok na alert** (format HTML, bez sklejania linii), np.:
+
+```text
+💾 mac / — 96% (wolne 9.1 GiB)
+→ Sprawdź zajętość: ncdu -x / (macOS: tmutil listlocalsnapshots /; Linux: docker system prune -af)
+```
+
+Plus przyciski: **📊 Grafana**, **📜 Logi**, **🧹 Runbook** oraz opcjonalnie **🎫 ClickUp** (link ustawia się
+sekretem `pulse.alert_clickup_url`, bo to adres instalacji, nie repo). Powiadomienia grupują się po `(host, kind)`
+i powtarzają co 12 h (krytyczne co 4 h).
 
 Kanał: **Telegram**. Sekrety (`brain secrets set`, na hoście):
 

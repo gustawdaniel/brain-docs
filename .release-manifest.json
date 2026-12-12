@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "567be19bf5715dc62459572e09ac409782eef73d",
+  "monorepo_sha": "6052ae86f4bd0361cfb3783386f7cf4bbe1ead2e",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-12-09T10:44:43.509997+00:00",
+  "timestamp": "2026-12-12T18:01:26.070808+00:00",
   "files_count": 21,
-  "total_size_bytes": 203207,
+  "total_size_bytes": 203867,
   "files": [
     {
       "path": ".gitignore",
@@ -80,8 +80,8 @@
     },
     {
       "path": "pulse.md",
-      "size": 10386,
-      "sha256": "10d139fe18ba5397db2c09407bc497aa652a8adf1c45631856883ff62ec7032b"
+      "size": 11046,
+      "sha256": "bd5680651bc7da127dacf98c0253da08a83aad825e4bb5d4b7d05402a46797a1"
     },
     {
       "path": "self-service.md",
