@@ -40,7 +40,7 @@ Stan na 2026-12-04. Lista powstała z przeszukania kodu (`grep -rhoE 'BRAIN_[A-Z
 | `BRAIN_HTTPS_URL` | — | gtd-engine (`/sms`) | Adres HTTPS instalacji pokazywany w panelu SMS przy konfiguracji telefonu |
 | `BRAIN_OWNER_NAME` | — | gtd-engine | Imię właściciela w promptach, gdy nie ma go w profilu ani w `OWNER_NAME` |
 | `BRAIN_CACHE_DIR` | `~/.cache/brain` | gtd-engine | Pamięć podręczna naprawy diagramów Mermaid |
-| `BRAIN_DEVICE` | pierwszy człon nazwy hosta | llm-archive, kolektory, provisioning `apps` | Nazwa urządzenia w danych (tag w nazwach plików archiwum LLM, pole `host` w telemetrii) |
+| `BRAIN_DEVICE` | pierwszy człon nazwy hosta | kolektory, provisioning `apps` | Nazwa urządzenia w danych (pole `host` w telemetrii) |
 
 ## Kolektory na stacjach (`apps/agents/bundle`)
 
