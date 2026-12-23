@@ -131,6 +131,8 @@ Alert ma dzwonić wtedy, gdy trzeba coś zrobić, a nie streszczać monitoring. 
 | brak danych | 📍 brak pozycji GPS | nic przez `geo.` w 4 h | telefon, aplikacja albo bramka |
 | brak danych | 📦 bramka buforuje | > 2 żądania w buforze w 15 min | brzeg publiczny nie dosięga instalacji |
 | brak danych | 📓 brak dziennika dnia | nie powstał w 26 h | zadanie wieczorne nie przeszło |
+| brak danych | 🏠 dom bez internetu | router nie wysłał metryk od 10 min | łącze, router albo prąd |
+| skutki | 🩹 strażnik naprawiał internet | wzrost licznika działań w 1 h | awaria minęła sama, ale trzeba znać przyczynę |
 
 Reguły „brak danych” są **opcjonalne**: instalacja bez danej funkcji alarmowałaby bez przerwy. Włącza się je
 w `env` instancji `pulse` w `sites/<instalacja>/site.yaml`:
@@ -141,6 +143,7 @@ w `env` instancji `pulse` w `sites/<instalacja>/site.yaml`:
       HEARTBEAT_SLEEP_DEVICE: <urządzenie>   # telefon nagrywający 24/7 (nazwa z sleep-ingest)
       HEARTBEAT_GEO: "1"                     # pozycje GPS przez brain-edge
       HEARTBEAT_JOURNAL: "1"                 # dziennik dnia
+      HEARTBEAT_HOME_ROUTER: <host>          # router ze strażnikiem internetu (gl-guard)
 ```
 
 Źródłem reguł „brak danych” i błędów w logach jest VictoriaLogs (zapytania `stats`), reszty — VictoriaMetrics.
