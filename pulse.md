@@ -124,7 +124,7 @@ Alert ma dzwonić wtedy, gdy trzeba coś zrobić, a nie streszczać monitoring. 
 | :--- | :--- | :--- | :--- |
 | zasoby | 💾 Dysk powyżej 95% / 🛑 98% | `node_filesystem_*` (15 / 5 min, histereza powrotu < 90% / < 94%, `keepFiringFor` 30 / 15 min; bez duplikatów APFS `/nix`, dysków zewnętrznych `/Volumes/*`, bind-mountów Incusa i udziałów sieciowych) | przy 100% Victoria przestaje przyjmować zapisy, Docker/Incus się wywracają |
 | zasoby | 🔥 CPU 90%, 🧠 RAM 95% | `node_*` tylko na serwerach i VPS (`role!="workstation"`, 15 / 10 min, histereza < 80% / < 85%) | host się dławi (bez alarmowania stacji roboczych podczas kompilacji czy AI) |
-| usługi | 🐢 p95 > 3 s, ❗ 5xx > 5% | histogram czasów odpowiedzi Caddy (10 min; p95 pomija z natury wolne `/api/v1/ingest`, `/api/v1/journal`, `/api/v1/rag`) | usługa wolna albo padła |
+| usługi | 🐢 p95 > 3 s, ❗ 5xx > 5% | histogram czasów odpowiedzi Caddy (10 min; p95 pomija z natury wolne `/api/v1/ingest`, `/api/v1/journal`, `/api/v1/rag`; oba pomijają `/compute`, podgląd na stacji roboczej) | usługa wolna albo padła |
 | usługi | ❗ Błędy w logach usług | `level:error/critical` usług bez Bugsinka (15 min) | błąd w procesie, który nie raportuje sam |
 | brak danych | 🎙️ urządzenie nie wysyła nagrań snu | 0 plików w 60 min | telefon, aplikacja albo odbiór stanął |
 | brak danych | 🧠 analiza snu stoi | brak przebiegu w 30 min | timer analizy nie działa |
