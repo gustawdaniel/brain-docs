@@ -51,11 +51,13 @@ graph LR
 
 ## Dashboardy
 
-Trzy poziomy szczegółowości, ten sam zbiór danych:
+Kilka poziomów szczegółowości, ten sam zbiór danych:
 
 | Dashboard | UID | Do czego |
 |---|---|---|
 | **Fleet health** | `fleet-health` | czy urządzenia żyją: ping do `1.1.1.1` i bramy, CPU/RAM/dysk z `host_*`, ostatni kontakt |
+| **Centrum floty** | `fleet-command` | wszystko o flocie na jednym ekranie: tabela stanu, kto działał i kiedy, CPU, RAM, dyski, sieć, temperatury, logi |
+| **Jedno urządzenie z bliska** | `host-deep-dive` | to samo dla jednego urządzenia, z każdym czujnikiem i pełnym strumieniem logów |
 | **Fleet slim** | `fleet-slim` | krótki przegląd na `node_*`: CPU, RAM (%, GiB), load na rdzeń, sieć, dysk po punkcie montowania, uptime |
 | **Node Exporter Full** (grafana.com **1860**) | `node-exporter-full` | pełne „wszystko o jednym hoście”: tryby CPU, przerwania, per-dysk IO, inody, ciśnienie (PSI), sockstat |
 

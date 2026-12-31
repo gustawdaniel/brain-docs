@@ -222,6 +222,7 @@ Po wykonaniu kroków 1–3, otwórz przeglądarkę na swoim laptopie (będącym 
 | **Pulpit Brain OS** | `http://brain/` | Pulpit powitalny z listą aktywnych modułów |
 | **LLM Archive** | `http://brain:3001` | Interfejs przeszukiwania historii Twoich rozmów z AI |
 | **Journal & Dziennik** | `http://brain/journal` | Wygenerowane podsumowania Twojego dnia i telemetria |
+| **Time** | `http://brain/time` | Oś dnia z projektami i ich efektami; `/time/report` pokazuje czas w projekcie za wybrany okres, a `/time/history` cały okres wstecz. Po włączeniu analizy kontekstowej dzień ma też opis przebiegu z AI, a czas poza projektami jest podzielony na rodzaje czynności, np. zakupy, księgowość albo rozrywka. Źle rozpoznany odcinek poprawisz pod osią dnia. `/time/plan` zestawia kalendarz i zadania z tym, co się naprawdę działo, i liczy, ile nauki zostało do egzaminów |
 
 ---
 

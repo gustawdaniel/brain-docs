@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "d98b1c454d27283c18f0fe7864f9c9868c0b7bb7",
+  "monorepo_sha": "b047a398fecce9f92b4b98f14618e2960d52a088",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-12-23T13:43:48.703157+00:00",
+  "timestamp": "2026-12-31T00:33:43.737224+00:00",
   "files_count": 21,
-  "total_size_bytes": 204207,
+  "total_size_bytes": 213560,
   "files": [
     {
       "path": ".gitignore",
@@ -35,8 +35,8 @@
     },
     {
       "path": "client-onboarding.md",
-      "size": 27306,
-      "sha256": "cff62afdfca547212d678448854c9496d619051ae0304b838da4144489b8a78c"
+      "size": 27821,
+      "sha256": "fbce3ce86f7deff55615850d8e0d780a53ce02dffc6666e05f46d3f92ee11112"
     },
     {
       "path": "env.md",
@@ -65,23 +65,23 @@
     },
     {
       "path": "overview.md",
-      "size": 10709,
-      "sha256": "b2a597211264f7898a2426050cbaf100d884827ec2fc52eeaced51cdb6f6f34b"
+      "size": 10733,
+      "sha256": "2fa5343c4094dfeb93a3205b1d3aba346b2dc2a0328f88b47eafdfb287d89e11"
     },
     {
       "path": "package.json",
-      "size": 698,
-      "sha256": "0242cad005bd5f083175db89b6400cda5bf07bfd8bd2fe158e7c0af51d5a1dc8"
+      "size": 699,
+      "sha256": "da16b711feff4ddccc63e972128aad020fcf6c1f9ea30e123ee67646e130ca44"
     },
     {
       "path": "pnpm-lock.yaml",
-      "size": 84311,
-      "sha256": "1c7efea185a0bfda3d124e371629a328583ffa689c90e02614a07fa11b020ca4"
+      "size": 91579,
+      "sha256": "900fcc1b50db196eb5b8fb2f642488a5323280efa5895038cf105a284e562f3f"
     },
     {
       "path": "pulse.md",
-      "size": 11435,
-      "sha256": "1a8a36d3be5f41a5c2ed689b3846d5fa4e457253cfe70c9c7686a7233f39f084"
+      "size": 11735,
+      "sha256": "5ba3021ba69d0f56a4de68bc97855f712ca60e60efba68daec3f2f403098f34c"
     },
     {
       "path": "self-service.md",
@@ -95,8 +95,8 @@
     },
     {
       "path": "sites.md",
-      "size": 18371,
-      "sha256": "62600fe72503e1e83126a7c6231078e8857bdba3e1882fce16772797c36c076e"
+      "size": 19616,
+      "sha256": "fdea1e8e77fe4b839020e1e652eb7a5f9087dd7d5fe3c1ee1f695a4f7f0b79c0"
     },
     {
       "path": ".vitepress/config.mts",

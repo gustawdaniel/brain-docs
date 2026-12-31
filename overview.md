@@ -149,7 +149,7 @@ Pozostałe katalogi w `~/brain` na instancji `apps`:
 | Katalog | Co zawiera | Czyta |
 |---|---|---|
 | `~/brain/doc` | dokumentacja, notatki dnia, rozmowy z LLM | Syncthing, `gtd-engine`, `llm-archive`, `/docs` |
-| `~/brain/gtd` | stan silnika (SQLite) + konfiguracja instalacji: `profile.json`, `clickup_lists.json`, `journal_projects.json` | `gtd-engine` |
+| `~/brain/gtd` | stan silnika (SQLite) + konfiguracja instalacji: `profile.json`, `clickup_lists.json`, `journal_projects.json`, `time_categories.json` | `gtd-engine` |
 | `~/brain/projects.yaml` | rejestr projektów: slug, aliasy, repozytoria, ID list | `gtd-engine` |
 | `~/brain/llm-archive-md` | eksport rozmów do Markdowna | `llm-archive` |
 
