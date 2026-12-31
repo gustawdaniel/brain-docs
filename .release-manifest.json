@@ -1,12 +1,12 @@
 {
   "target": "docs",
   "repo": "gustawdaniel/brain-docs",
-  "monorepo_sha": "b047a398fecce9f92b4b98f14618e2960d52a088",
+  "monorepo_sha": "a1b49c699a5c52ab6da24eb50333690474c0139d",
   "monorepo_tag": null,
   "monorepo_ref": "HEAD",
-  "timestamp": "2026-12-31T00:33:43.737224+00:00",
+  "timestamp": "2026-12-31T01:44:58.495537+00:00",
   "files_count": 21,
-  "total_size_bytes": 213560,
+  "total_size_bytes": 213615,
   "files": [
     {
       "path": ".gitignore",
@@ -95,8 +95,8 @@
     },
     {
       "path": "sites.md",
-      "size": 19616,
-      "sha256": "fdea1e8e77fe4b839020e1e652eb7a5f9087dd7d5fe3c1ee1f695a4f7f0b79c0"
+      "size": 19671,
+      "sha256": "ddebb66f07ec9b05ecabe8de83c7612b9c6adfb6c5ad7473b3c8dbf22b17e166"
     },
     {
       "path": ".vitepress/config.mts",
